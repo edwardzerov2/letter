@@ -21,9 +21,9 @@ The self-hosted compiler also accepts Dear Kernel, for Letter OS and emits Assem
 
 | Limit | Generation 0 | Generations 1–3 |
 | --- | --- | --- |
-| Source size (bytes) | 65,536 | 57,343 |
-| Function entries (includes imports) | 256 | 250 |
-| Parameters per function | 256 | 10 |
+| Source size (bytes) | 65,536 | 65,536 |
+| Function entries (includes imports) | 256 | 256 |
+| Parameters per function | 256 | 256 |
 | Visible local symbols including parameters | 256 | 256 |
 | Parsing depth | 256 combined | 128 per expression/block category |
 | Local data per call | 512 KiB | 512 KiB |

@@ -1,6 +1,12 @@
 Dear Main,
 
-    # O índice 0 guarda o cursor. Os bytes da fonte terminam com a sentinela -1.
+    # O índice 0 guarda o cursor lógico da fonte; 1037 guarda o fim exclusivo.
+    # Oito bytes são empacotados em cada Int, mantendo o EOF separado dos bytes.
+    Define SourceByte(s: Int[], pos: Int): Int,
+        If pos < 4096 Or pos >= s[1037], Return -1. End.
+        Keep offset: Int = pos-4096.
+        Return (s[4096+offset/8] >> ((offset%8)*8)) & 255.
+    End.
     Define Space(c: Int): Int,
         Return c == 32 Or c == 9 Or c == 10 Or c == 13.
     End.
@@ -9,10 +15,10 @@ Dear Main,
         Let i: Int = src[0].
         Let scanning: Int = 1.
         While scanning,
-            While Space(src[i]), i = i + 1. End.
-            If src[i] == '#',
-                While src[i] != 10,
-                    If src[i] == -1, Return -1. End.
+            While Space(SourceByte(src,i)), i = i + 1. End.
+            If SourceByte(src,i) == '#',
+                While SourceByte(src,i) != 10,
+                    If SourceByte(src,i) == -1, Return -1. End.
                     i = i + 1.
                 End.
             Otherwise,
@@ -20,7 +26,7 @@ Dear Main,
             End.
         End.
         src[0] = i.
-        Return src[i].
+        Return SourceByte(src,i).
     End.
 
     Define Take(src: Int[], c: Int): Int,
@@ -50,16 +56,17 @@ Dear Main,
 
     # Os primeiros 4096 inteiros são metadados. A fonte começa em 4096.
     # 0 cursor, 1 símbolos, 2 bytes locais, 3 funções, 4 rótulos, 5 função atual.
-    # Símbolos usam 4 palavras a partir de 8. Funções usam 12 a partir de 1040.
+    # Símbolos usam 4 palavras a partir de 8. Funções usam 6 a partir de 1040.
+    # Cada função guarda nome, aridade e quatro máscaras de parâmetros Int[].
     Define Word(s: Int[], start: Int, size: Int): Int,
         Keep words: String = "DearMainSayReturnSincerelyDefineIntLetKeepIfOtherwiseEndWhilePutAskLenStringAndOrNotFromMathimportSqrtMinMaxBreakContinueKernelNative".
         If Peek(s) < 0, Return 0. End.
         Let i: Int = 0.
         While i < size,
-            If s[s[0]+i] != words[start+i], Return 0. End.
+            If SourceByte(s,s[0]+i) != words[start+i], Return 0. End.
             i = i+1.
         End.
-        If Part(s[s[0]+size]), Return 0. End.
+        If Part(SourceByte(s,s[0]+size)), Return 0. End.
         s[0] = s[0]+size.
         Return 1.
     End.
@@ -67,17 +74,17 @@ Dear Main,
     Define Name(s: Int[]): Int,
         If Initial(Peek(s)) == 0, Return 0. End.
         Keep start: Int = s[0].
-        While Part(s[s[0]]), s[0] = s[0]+1. End.
+        While Part(SourceByte(s,s[0])), s[0] = s[0]+1. End.
         Return start.
     End.
 
     Define Equal(s: Int[], a: Int, b: Int): Int,
-        While Part(s[a]),
-            If s[a] != s[b], Return 0. End.
+        While Part(SourceByte(s,a)),
+            If SourceByte(s,a) != SourceByte(s,b), Return 0. End.
             a = a+1.
             b = b+1.
         End.
-        Return Not Part(s[b]).
+        Return Not Part(SourceByte(s,b)).
     End.
 
     Define Find(s: Int[], name: Int, base: Int, stride: Int, count: Int): Int,
@@ -148,8 +155,8 @@ Dear Main,
     Define IntegerLiteral(s: Int[]): Int,
         If Digit(Peek(s)) == 0, Return -1. End.
         Let base: Int = 10.
-        If s[s[0]] == '0',
-            Keep prefix: Int = s[s[0]+1].
+        If SourceByte(s,s[0]) == '0',
+            Keep prefix: Int = SourceByte(s,s[0]+1).
             If prefix == 'x' Or prefix == 'X', base = 16. End.
             If prefix == 'b' Or prefix == 'B', base = 2. End.
             If base != 10, s[0] = s[0]+2. End.
@@ -157,7 +164,7 @@ Dear Main,
         Keep start: Int = s[0].
         Let value: Int = 0.
         While 1,
-            Keep c: Int = s[s[0]].
+            Keep c: Int = SourceByte(s,s[0]).
             Let d: Int = 16.
             If Digit(c), d = c-'0'. End.
             If c >= 'a' And c <= 'f', d = c-'a'+10. End.
@@ -175,7 +182,7 @@ Dear Main,
     Define Operator(s: Int[]): Int,
         Keep c: Int = Peek(s).
         If c == '<' Or c == '>',
-            If s[s[0]+1] == c,
+            If SourceByte(s,s[0]+1) == c,
                 If c == '<', Return 256. End.
                 Return 257.
             End.
@@ -310,10 +317,10 @@ Dear Main,
         End.
         If found == 0,
             If Take(s,39),
-                Keep c: Int = s[s[0]].
+                Keep c: Int = SourceByte(s,s[0]).
                 If c < 32, Return 0. End.
                 If c > 126, Return 0. End.
-                If s[s[0]+1] != 39, Return 0. End.
+                If SourceByte(s,s[0]+1) != 39, Return 0. End.
                 s[0] = s[0]+2.
                 Put "mov rax, ". Say c.
                 found = 1.
@@ -362,14 +369,14 @@ Dear Main,
             Keep name: Int = Name(s).
             If name == 0, Return 0. End.
             If Take(s,'('),
-                Keep fn: Int = Find(s,name,1040,12,s[3]).
+                Keep fn: Int = Find(s,name,1040,6,s[3]).
                 If fn == 0, s[6] = name. s[1033] = 3. Return 0. End.
                 Let n: Int = 0.
                 While n < s[fn+1],
                     If n,
                         If Need(s,',') == 0, Return 0. End.
                     End.
-                    If s[fn+2+n],
+                    If (s[fn+2+n/64] >> (n%64)) & 1,
                         Keep ref: Int = Symbol(s).
                         If ref == 0, Return 0. End.
                         If s[ref+2] != 1, Return 0. End.
@@ -410,7 +417,7 @@ Dear Main,
             If level == 5, s[0] = s[0]+1. End.
             Let eq: Int = 0.
             If level == 1,
-                If s[s[0]] == '=',
+                If SourceByte(s,s[0]) == '=',
                     eq = 1.
                     s[0] = s[0]+1.
                 Otherwise,
@@ -431,9 +438,9 @@ Dear Main,
         If Take(s,34) == 0, Return -1. End.
         Say ".pushsection .rodata". Say "1:".
         Keep start: Int = s[0].
-        While s[s[0]] != 34,
-            If s[s[0]] < 32, Return -1. End.
-            Put ".byte ". Say s[s[0]].
+        While SourceByte(s,s[0]) != 34,
+            If SourceByte(s,s[0]) < 32, Return -1. End.
+            Put ".byte ". Say SourceByte(s,s[0]).
             s[0] = s[0]+1.
         End.
         Say ".byte 10". Say ".popsection".
@@ -446,7 +453,7 @@ Dear Main,
         If Peek(s) == 34,
             Keep length: Int = Literal(s).
             If length < 0, Return 0. End.
-            Keep dot: Int = s[s[0]-2] == '.'.
+            Keep dot: Int = SourceByte(s,s[0]-2) == '.'.
             Put "mov edx, ". Say length+newline.
             Say "call write_all".
             If Take(s,'.'), Return 1. End.
@@ -640,12 +647,12 @@ Dear Main,
     End.
 
     Define Function(s: Int[]): Int,
-        If s[3] >= 250, Return 0. End.
+        If s[3] >= 256, Return 0. End.
         If Reserved(s), Return 0. End.
         Keep name: Int = Name(s).
         If name == 0, Return 0. End.
-        If Find(s,name,1040,12,s[3]), Return 0. End.
-        Keep fn: Int = 1040+s[3]*12.
+        If Find(s,name,1040,6,s[3]), Return 0. End.
+        Keep fn: Int = 1040+s[3]*6.
         s[fn] = name.
         s[5] = fn.
         s[3] = s[3]+1.
@@ -654,7 +661,7 @@ Dear Main,
         If Need(s,')') == 0,
             Let more: Int = 1.
             While more,
-                If s[1] >= 10, Return 0. End.
+                If s[1] >= 256, Return 0. End.
                 Keep slot: Int = Fresh(s).
                 If slot == 0, Return 0. End.
                 If Need(s,':') == 0, Return 0. End.
@@ -663,7 +670,10 @@ Dear Main,
                     If Need(s,']') == 0, Return 0. End.
                     s[slot+2] = 1.
                 End.
-                s[fn+2+s[1]] = s[slot+2].
+                If s[slot+2],
+                    Keep mask: Int = fn+2+s[1]/64.
+                    s[mask] = s[mask] | (1 << (s[1]%64)).
+                End.
                 s[1] = s[1]+1.
                 more = Take(s,',').
             End.
@@ -687,11 +697,11 @@ Dear Main,
         If Not Word(s,92,6), Return 0. End.
         If Peek(s) < 0, Return 0. End.
         Keep name: Int = s[0].
-        If Find(s,name,1040,12,s[3]), s[1033] = 6. Return 0. End.
+        If Find(s,name,1040,6,s[3]), s[1033] = 6. Return 0. End.
         If s[3] == 0,
             Put ".include ". Put 34. Put "std/math.s". Put 34. Put 10.
         End.
-        Keep fn: Int = 1040+s[3]*12.
+        Keep fn: Int = 1040+s[3]*6.
         s[fn] = name.
         s[fn+1] = 2.
         s[3] = s[3]+1.
@@ -746,7 +756,7 @@ Dear Main,
         Let row: Int = 1.
         Let col: Int = 1.
         While i < stop,
-            If s[i] == 10,
+            If SourceByte(s,i) == 10,
                 row = row+1. col = 1.
             Otherwise,
                 col = col+1.
@@ -770,16 +780,18 @@ Dear Main,
         Return 1.
     End.
 
-    Let source: Int[61440].
+    Let source: Int[12288].
     Let n: Int = 4096.
     Let c: Int = Ask().
     While c != -1,
-        If n >= Len(source)-1, Say "mailman:1:1: arquivo grande demais". Return 2. End.
-        source[n] = c.
+        If n-4096 >= (Len(source)-4096)*8, Say "mailman:1:1: arquivo grande demais". Return 2. End.
+        Keep offset: Int = n-4096.
+        Keep slot: Int = 4096+offset/8.
+        source[slot] = source[slot] | (c << ((offset%8)*8)).
         n = n+1.
         c = Ask().
     End.
-    source[n] = -1.
+    source[1037] = n.
     source[0] = 4096.
     If Translate(source) == 0, Return Failure(source). End.
     Return 0.

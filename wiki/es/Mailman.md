@@ -43,7 +43,8 @@ El lanzador acepta únicamente las formas posicionales documentadas de check/emi
 | `make test-terminal` | Comprueba entrada de Snake y restauración del terminal. |
 | `make package` | Genera tar.gz portátil nativo y suma SHA-256. |
 | `make test-package` | Valida archivo desde un directorio temporal. |
-| `make test-all` | Ejecuta verify, paridad, paquete y terminal. |
+| `make test-limits` | Comprueba los límites compartidos de fuente, funciones y parámetros en las cuatro generaciones. |
+| `make test-all` | Ejecuta verify, paridad, paquete, terminal y límites. |
 | `make clean` | Elimina el directorio build generado. |
 
 ## Estados de salida y diagnósticos

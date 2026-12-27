@@ -56,4 +56,8 @@ test-parity: bootstrap
 test-terminal: all
 	python3 tests/terminal.py
 
-test-all: verify test-parity test-package test-terminal
+test-all: verify test-parity test-package test-terminal test-limits
+
+.PHONY: test-limits
+test-limits: bootstrap
+	python3 tests/limits.py

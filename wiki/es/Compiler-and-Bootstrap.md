@@ -21,9 +21,9 @@ El self-hosted también acepta Dear Kernel, para Letter OS y emite ensamblador q
 
 | Límite | Generación 0 | Generaciones 1–3 |
 | --- | --- | --- |
-| Tamaño de fuente (bytes) | 65,536 | 57,343 |
-| Entradas de función (incluye importaciones) | 256 | 250 |
-| Parámetros por función | 256 | 10 |
+| Tamaño de fuente (bytes) | 65,536 | 65,536 |
+| Entradas de función (incluye importaciones) | 256 | 256 |
+| Parámetros por función | 256 | 256 |
 | Símbolos locales visibles incluidos parámetros | 256 | 256 |
 | Profundidad de análisis | 256 combinados | 128 por categoría de expresión/bloque |
 | Datos locales por llamada | 512 KiB | 512 KiB |

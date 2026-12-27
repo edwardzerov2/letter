@@ -21,9 +21,9 @@ O self-hosted também aceita Dear Kernel, para Letter OS e emite Assembly inclui
 
 | Limite | Geração 0 | Gerações 1–3 |
 | --- | --- | --- |
-| Tamanho da fonte (bytes) | 65,536 | 57,343 |
-| Entradas de função (inclui importações) | 256 | 250 |
-| Parâmetros por função | 256 | 10 |
+| Tamanho da fonte (bytes) | 65,536 | 65,536 |
+| Entradas de função (inclui importações) | 256 | 256 |
+| Parâmetros por função | 256 | 256 |
 | Símbolos locais visíveis, incluindo parâmetros | 256 | 256 |
 | Profundidade de análise | 256 combinados | 128 por categoria de expressão/bloco |
 | Dados locais por chamada | 512 KiB | 512 KiB |

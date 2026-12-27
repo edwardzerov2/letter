@@ -43,7 +43,8 @@ The launcher accepts only the documented positional forms for check/emit/build/r
 | `make test-terminal` | Checks Snake input and terminal restoration. |
 | `make package` | Builds native portable tar.gz and SHA-256 checksum. |
 | `make test-package` | Validates archive from a temporary directory. |
-| `make test-all` | Runs verify, parity, package and terminal tests. |
+| `make test-limits` | Checks shared source, function, and parameter limits across all four generations. |
+| `make test-all` | Runs verify, parity, package, terminal and limit tests. |
 | `make clean` | Removes the generated build directory. |
 
 ## Exit statuses and diagnostics

@@ -50,9 +50,9 @@ El lanzador `./mailman` usa la generación 0 por defecto. Selecciona otra con `L
 
 | Límite | Generación 0 | Generaciones 1 a 3 |
 | --- | ---: | ---: |
-| Fuente en bytes | 65.536 | 57.343 |
-| Funciones | 256 | 250 |
-| Parámetros por función | 256 | 10 |
+| Fuente en bytes | 65.536 | 65.536 |
+| Funciones | 256 | 256 |
+| Parámetros por función | 256 | 256 |
 | Símbolos locales visibles, incluidos parámetros | 256 | 256 |
 | Profundidad | 256 combinados | 128 por categoría de expresión o bloque |
 
@@ -60,10 +60,11 @@ Las implementaciones usan convenciones internas diferentes para los arrays y emi
 
 ### Pruebas adicionales
 
-`make test-all` verifica el bootstrap, los ejemplos, la paridad, el paquete portátil y el terminal. Requiere Python 3 con aserciones activadas, acceso a pseudoterminales Linux, GNU tar y gzip.
+`make test-all` verifica el bootstrap, los ejemplos, la paridad, el paquete portátil, el terminal y los límites compartidos. Requiere Python 3 con aserciones activadas, acceso a pseudoterminales Linux, GNU tar y gzip.
 
 - `make test-parity` comprueba 2.059 expresiones frente a un cálculo de referencia para enteros de 64 bits. Después compara la aceptación de 1.800 variantes de los ejemplos. Las fuentes modificadas solo se analizan y se utilizan para generar ensamblador. La coincidencia entre compiladores no demuestra que la gramática sea correcta.
 - `make test-terminal` abre un pseudoterminal aislado y verifica que Snake avance solo y restaure la configuración al salir con Q o Ctrl+C.
+- `make test-limits` comprueba el tamaño de la fuente, el número de funciones y parámetros y el manejo de bytes en las cuatro generaciones.
 
 ## Snake monocromático
 
