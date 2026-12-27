@@ -26,6 +26,7 @@ El lanzador acepta únicamente las formas posicionales documentadas de check/emi
 | `LATTER_STAGE=2` | Siguiente self-hosted; make bootstrap. |
 | `LATTER_STAGE=3` | Generación de reproducibilidad; make bootstrap. |
 | `TMPDIR` | Variable de entorno estándar utilizada por mktemp para salida temporal. |
+| `LATTER_OFFLINE=1` | Desactiva descargas de dependencias. |
 
 ## Objetivos de Make
 
@@ -44,7 +45,8 @@ El lanzador acepta únicamente las formas posicionales documentadas de check/emi
 | `make package` | Genera tar.gz portátil nativo y suma SHA-256. |
 | `make test-package` | Valida archivo desde un directorio temporal. |
 | `make test-limits` | Comprueba los límites compartidos de fuente, funciones y parámetros en las cuatro generaciones. |
-| `make test-all` | Ejecuta verify, paridad, paquete, terminal y límites. |
+| `make test-modules` | Importaciones, dependencias fijadas y caché. |
+| `make test-all` | Ejecuta verify, paridad, paquete, terminal, límites y módulos. |
 | `make clean` | Elimina el directorio build generado. |
 
 ## Estados de salida y diagnósticos

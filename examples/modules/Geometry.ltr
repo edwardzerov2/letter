@@ -1,0 +1,6 @@
+Dear Geometry,
+    From Math, import Max.
+    Define Area(w: Int, h: Int): Int,
+        Return Max(w,0) * h.
+    End.
+Sincerely, Developer.

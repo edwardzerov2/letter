@@ -4,6 +4,8 @@
 
 Esta referencia describe lo que acepta el compilador en ensamblador. En la EBNF siguiente, los corchetes indican opciones, las llaves indican repetición, las barras verticales separan alternativas y las comillas delimitan terminales. Los nombres distinguen mayúsculas y minúsculas.
 
+Esta EBNF cubre la entrada del compilador nativo. La [sintaxis de cartas externas](../wiki/es/Modules.md) es resuelta por Mailman antes de compilar.
+
 ```ebnf
 letter     = "Dear" "Main" "," { import } { function } block "Sincerely" "," id "." ;
 import     = "From" "Math" "," "import" ("Sqrt" | "Min" | "Max") "." ;

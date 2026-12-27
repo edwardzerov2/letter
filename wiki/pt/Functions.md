@@ -8,7 +8,7 @@ Sintaxe: `Define Name(parameters): Int, ... End.`. Zero parâmetros: `Define Nam
 
 Toda função retorna Int. Pode chamar a si mesma ou qualquer função já definida/importada. Chamadas antecipadas, recursão mútua, sobrecarga e definições aninhadas não são aceitas. Funções não enxergam locais de Main. Argumentos são avaliados da esquerda para a direita; quantidade e tipos devem corresponder à assinatura. Parâmetros têm seus próprios nomes no corpo; inteiros são cópias mutáveis, referências a arrays são mutáveis e apontam para armazenamento do chamador. Referências não podem ser retornadas nem mantidas após a chamada. O chamador pode passar o mesmo array mutável para mais de um parâmetro por referência.
 
-Máximo de parâmetros: 256 (geração 0), 10 (gerações 1–3). Consulte os [limites do compilador](Compiler-and-Bootstrap.md). A profundidade de recursão em execução depende da pilha disponível; recursão infinita não é detectada.
+Máximo de parâmetros: 256 (todas as gerações). Consulte os [limites do compilador](Compiler-and-Bootstrap.md). A profundidade de recursão em execução depende da pilha disponível; recursão infinita não é detectada.
 
 ## Expressões internas
 

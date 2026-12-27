@@ -4,7 +4,7 @@
 
 ## Estrutura do módulo
 
-Um arquivo fonte contém uma carta. Começa com `Dear Main,`, seguido, em ordem, de importações opcionais, definições de funções e instruções em Main. O encerramento é `Sincerely, Identificador.`. A assinatura é um identificador ASCII, não uma variável; não altera o executável. Uma carta pode não ter instruções. Tokens após a assinatura são inválidos.
+Um arquivo fonte contém uma carta. Começa com `Dear Main,`, seguido, em ordem, de importações opcionais, definições de funções e instruções em Main. O encerramento é `Sincerely, Identificador.`. A assinatura é um identificador ASCII, não uma variável; não altera o executável. Uma carta pode não ter instruções. Tokens após a assinatura são inválidos. Cartas de biblioteca usam `Dear Module,` em vez de `Dear Main,`; a [resolução de módulos](Modules.md) ocorre no Mailman.
 
 `Dear Kernel,` é um alvo separado de emissão nas gerações 1–3, não um segundo tipo de módulo Linux. Veja [Compilador e bootstrap](Compiler-and-Bootstrap.md).
 
@@ -20,7 +20,7 @@ Um arquivo fonte contém uma carta. Começa com `Dear Main,`, seguido, em ordem,
 
 ## Identificadores e escopo
 
-Nomes seguem `[A-Za-z_][A-Za-z0-9_]*`. Palavras reservadas não podem ser usadas como nomes; um prefixo como `SayHi` é válido. Variáveis e funções têm tabelas de nomes separadas. Locais são visíveis do fim da declaração até o fim do bloco. O inicializador é avaliado antes do nome entrar no escopo. Um nome visível não pode ser redeclarado nem sombreado; pode ser reutilizado após o escopo terminar. Funções enxergam parâmetros, locais e funções já declaradas, não variáveis de Main. Não há globais, módulos externos, recursão mútua nem definições aninhadas.
+Nomes seguem `[A-Za-z_][A-Za-z0-9_]*`. Palavras reservadas não podem ser usadas como nomes; um prefixo como `SayHi` é válido. Variáveis e funções têm tabelas de nomes separadas. Locais são visíveis do fim da declaração até o fim do bloco. O inicializador é avaliado antes do nome entrar no escopo. Um nome visível não pode ser redeclarado nem sombreado; pode ser reutilizado após o escopo terminar. Funções enxergam parâmetros, locais e funções já declaradas, não variáveis de Main. Não há globais, recursão mútua nem definições aninhadas. Consulte [cartas externas](Modules.md) para escopos de módulo.
 
 ## Fluxo de controle
 

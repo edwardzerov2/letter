@@ -9,6 +9,7 @@
 | [Tipos y almacenamiento](Types.md) | Int, String, arrays fijos, parámetros por referencia y mutabilidad. |
 | [Operadores y precedencia](Operators.md) | Aritmética, comparaciones, lógica, operaciones de bits y reglas de evaluación. |
 | [Funciones y biblioteca estándar](Functions.md) | Funciones definidas por el usuario, paso de parámetros, funciones internas y Math. |
+| [Cartas externas](Modules.md) | Importaciones, dependencias fijadas y caché. |
 | [Referencia de comandos Mailman](Mailman.md) | Todos los comandos, argumentos posicionales, entorno, objetivos de compilación y diagnósticos. |
 | [Compilador y bootstrap](Compiler-and-Bootstrap.md) | Generaciones, plataformas, convenciones internas y límites de implementación. |
 | [Planificación](Roadmap.md) | Funcionalidades implementadas y trabajo previsto, incluido AArch64. |

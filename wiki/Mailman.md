@@ -26,6 +26,7 @@ The launcher accepts only the documented positional forms for check/emit/build/r
 | `LATTER_STAGE=2` | Next self-hosted compiler; make bootstrap. |
 | `LATTER_STAGE=3` | Reproducibility stage; make bootstrap. |
 | `TMPDIR` | Standard environment variable used by mktemp for temporary output. |
+| `LATTER_OFFLINE=1` | Disables dependency downloads. |
 
 ## Make targets
 
@@ -44,7 +45,8 @@ The launcher accepts only the documented positional forms for check/emit/build/r
 | `make package` | Builds native portable tar.gz and SHA-256 checksum. |
 | `make test-package` | Validates archive from a temporary directory. |
 | `make test-limits` | Checks shared source, function, and parameter limits across all four generations. |
-| `make test-all` | Runs verify, parity, package, terminal and limit tests. |
+| `make test-modules` | Imports, pinned dependencies and cache. |
+| `make test-all` | Runs verify, parity, package, terminal, limit and module tests. |
 | `make clean` | Removes the generated build directory. |
 
 ## Exit statuses and diagnostics

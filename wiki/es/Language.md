@@ -4,6 +4,8 @@
 
 ## Estructura del módulo
 
+Las cartas de biblioteca usan `Dear Module,` en lugar de `Dear Main,`; consulta [cartas externas](Modules.md).
+
 Un archivo fuente contiene una carta. Empieza con `Dear Main,`, seguido, en orden, de importaciones opcionales, definiciones de funciones e instrucciones en Main. El cierre es `Sincerely, Identificador.`. La firma es un identificador ASCII, no una variable; no cambia el ejecutable. Una carta puede no contener instrucciones. Los tokens después de la firma son inválidos.
 
 `Dear Kernel,` es un objetivo de emisión separado en las generaciones 1–3, no un segundo tipo de módulo Linux. Véase [Compilador y bootstrap](Compiler-and-Bootstrap.md).
@@ -20,7 +22,7 @@ Un archivo fuente contiene una carta. Empieza con `Dear Main,`, seguido, en orde
 
 ## Identificadores y ámbito
 
-Los nombres siguen `[A-Za-z_][A-Za-z0-9_]*`. Las palabras reservadas no pueden usarse como nombres; un prefijo como `SayHi` es válido. Variables y funciones tienen tablas de nombres separadas. Los locales son visibles desde el final de la declaración hasta el fin del bloque. El inicializador se evalúa antes de que el nombre entre en su ámbito. No se puede redeclarar ni ocultar un nombre visible; puede reutilizarse al concluir su ámbito. Las funciones ven parámetros, sus locales y funciones ya declaradas, no las variables de Main. No hay globales, módulos externos, recursión mutua ni definiciones anidadas.
+Los nombres siguen `[A-Za-z_][A-Za-z0-9_]*`. Las palabras reservadas no pueden usarse como nombres; un prefijo como `SayHi` es válido. Variables y funciones tienen tablas de nombres separadas. Los locales son visibles desde el final de la declaración hasta el fin del bloque. El inicializador se evalúa antes de que el nombre entre en su ámbito. No se puede redeclarar ni ocultar un nombre visible; puede reutilizarse al concluir su ámbito. Las funciones ven parámetros, sus locales y funciones ya declaradas, no las variables de Main. No hay globales, recursión mutua ni definiciones anidadas. Consulta [cartas externas](Modules.md) para los ámbitos de módulo.
 
 ## Flujo de control
 

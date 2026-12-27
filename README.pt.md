@@ -19,6 +19,8 @@ Escreva sua [primeira carta](docs/primeira-carta.md), consulte a [gramática](do
 
 Execute `./mailman run examples/bits.ltr` para extrair a versão e o tamanho do cabeçalho IPv4 usando máscaras binárias e deslocamentos.
 
+Cartas externas: `./mailman run examples/modules/main.ltr` (requer Python 3). Consulte [resolução de módulos e dependências fixadas](wiki/pt/Modules.md).
+
 ## Editor Zed
 
 [Instale a extensão Letter para Zed](https://github.com/edwardzerov2/letter/blob/main/editors/zed/README.pt.md) para destaque de sintaxe, snippets e tarefas Mailman.
@@ -127,7 +129,7 @@ As colunas contam bytes a partir de 1. A prévia substitui bytes fora do ASCII i
 - Inteiros de 64 bits com sinal e aritmética modular. Literais decimais até 9223372036854775807. A divisão trunca em direção a zero. Divisão por zero encerra o programa com status 2.
 - Na geração 0, limites de 64 KiB de fonte, 256 variáveis simultâneas e 256 níveis combinados de blocos e expressões unárias. Erros indicam linha e coluna em bytes, iniciando em 1.
 
-O compilador lê a fonte pela entrada padrão e emite Assembly pela saída padrão em uma passagem. `check` valida a fonte sem montar o resultado. A implementação atual usa análise descendente recursiva e geração direta, sem AST separada. O mecanismo de importação atual reconhece apenas a biblioteca Math.
+O compilador lê a fonte pela entrada padrão e emite Assembly pela saída padrão em uma passagem. `check` valida a fonte sem montar o resultado. A implementação atual usa análise descendente recursiva e geração direta, sem AST separada. O compilador nativo reconhece Math; o Mailman resolve cartas externas antes da compilação.
 
 Comentários começam com `#` e vão até a quebra de linha. Aspas simples representam um byte ASCII imprimível, como `Put 'A'.` ou `If key == 'w',`. Aspas duplas delimitam texto para `Say` ou `Put`. O segundo escreve um literal sem acrescentar quebra de linha.
 
@@ -212,7 +214,7 @@ From Math, import Min.
 From Math, import Max.
 ```
 
-`Sqrt(15)` devolve 3, a parte inteira da raiz. Entrada negativa encerra o processo com status 4. `Min(a,b)` e `Max(a,b)` comparam dois inteiros com sinal. Somente os nomes importados ficam visíveis. Não há carregamento de módulos externos. Execute `./mailman run examples/math.ltr` para testar.
+`Sqrt(15)` devolve 3, a parte inteira da raiz. Entrada negativa encerra o processo com status 4. `Min(a,b)` e `Max(a,b)` comparam dois inteiros com sinal. Somente os nomes importados ficam visíveis. Cartas externas e dependências fixadas são suportadas pelo [resolvedor de módulos do Mailman](wiki/pt/Modules.md). Execute `./mailman run examples/math.ltr` para testar.
 
 | Construção | Função |
 | --- | --- |
@@ -250,6 +252,6 @@ O lançador passa a saída para GNU as e GNU ld. O resultado é um executável E
 
 ## O que ainda está em aberto
 
-O gerenciador de pacotes `postman`, módulos externos, outras arquiteturas, alocação dinâmica e uma interface para bibliotecas C ainda não foram implementados. A escolha da licença permanece em aberto.
+O gerenciador completo `postman`, compilação separada de módulos, outras arquiteturas, alocação dinâmica e uma interface para bibliotecas C ainda não foram implementados. A escolha da licença permanece em aberto.
 
 O inglês é o idioma canônico da documentação; português e espanhol são traduções mantidas. As palavras-chave do código-fonte continuam em inglês. A localização de diagnósticos e da ajuda da CLI está planejada, ainda não implementada. Consulte as [diretrizes de documentação](docs/localization.md).

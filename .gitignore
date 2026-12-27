@@ -1,1 +1,3 @@
 /build/
+/.letter/cache/
+__pycache__/

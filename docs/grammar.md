@@ -4,6 +4,8 @@
 
 This reference describes what the Assembly compiler accepts. In the EBNF below, square brackets denote optional parts, braces denote repetition, vertical bars separate alternatives, and quotation marks delimit terminals. Names are case-sensitive.
 
+This EBNF covers the native compiler input. The [external letter syntax](../wiki/Modules.md) is resolved by Mailman before compilation.
+
 ```ebnf
 letter     = "Dear" "Main" "," { import } { function } block "Sincerely" "," id "." ;
 import     = "From" "Math" "," "import" ("Sqrt" | "Min" | "Max") "." ;

@@ -10,7 +10,7 @@ Reserved words are case-sensitive. The following list describes the native Linux
 | --- | --- | --- |
 | `Dear` | `Dear Main,` | Opens a module. |
 | `Sincerely` | `Sincerely, Developer.` | Closes the module with an identifier. |
-| `From` | `From Math, import Sqrt.` | Selects the built-in Math module. |
+| `From` | `From Math, import Sqrt.` | Selects a module (Math or an external letter through Mailman). |
 | `import` | `From Math, import Sqrt.` | Imports one exact function name. Lowercase is required. |
 | `Define` | `Define F(x: Int): Int, ... End.` | Defines a named function before Main statements. |
 | `Return` | `Return x.` | Returns an integer or exits Main. |
@@ -37,7 +37,7 @@ Reserved words are case-sensitive. The following list describes the native Linux
 | Word | Forms | Purpose |
 | --- | --- | --- |
 | `Main` | `Dear Main,` | Linux module name expected after Dear. |
-| `Math` | `From Math, import Sqrt.` | Only currently recognized import module. |
+| `Math` | `From Math, import Sqrt.` | Built-in native math module. |
 | `Sqrt` | `Sqrt(n)` | Integer square root, after explicit Math import. |
 | `Min` | `Min(a,b)` | Smaller signed integer, after explicit Math import. |
 | `Max` | `Max(a,b)` | Larger signed integer, after explicit Math import. |

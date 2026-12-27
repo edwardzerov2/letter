@@ -4,6 +4,8 @@
 
 Esta referência descreve o que o compilador em Assembly aceita. Na EBNF abaixo, colchetes indicam opção, chaves indicam repetição, barras verticais separam alternativas e aspas delimitam terminais. Os nomes diferenciam maiúsculas e minúsculas.
 
+Esta EBNF cobre a entrada do compilador nativo. A [sintaxe de cartas externas](../wiki/pt/Modules.md) é resolvida pelo Mailman antes da compilação.
+
 ```ebnf
 letter     = "Dear" "Main" "," { import } { function } block "Sincerely" "," id "." ;
 import     = "From" "Math" "," "import" ("Sqrt" | "Min" | "Max") "." ;

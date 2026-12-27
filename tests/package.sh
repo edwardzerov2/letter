@@ -26,6 +26,7 @@ if ./mailman build 'my letter.ltr' 'my letter.ltr' 2>/dev/null; then
 fi
 cmp 'my letter.ltr' 'my compiler/examples/math.ltr'
 LATTER_STAGE=2 ./mailman run 'my compiler/examples/factorial.ltr' | grep -qx 3628800
+LATTER_STAGE=2 ./mailman run "my compiler/examples/modules/main.ltr" | grep -qx 40
 # The kernel runtime belongs to Letter OS, but its compiler target stays available.
 test ! -e 'my compiler/kernel'
 test ! -e 'my compiler/docs/usb.md'

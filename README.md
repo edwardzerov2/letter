@@ -19,6 +19,8 @@ Write your [first letter](docs/first-letter.md), consult the [grammar](docs/gram
 
 Run `./mailman run examples/bits.ltr` to extract the version and length of an IPv4 header using bit masks and shifts.
 
+External letters: `./mailman run examples/modules/main.ltr` (requires Python 3). See [module resolution and pinned dependencies](wiki/Modules.md).
+
 ## Zed editor
 
 [Install the Letter extension for Zed](https://github.com/edwardzerov2/letter/blob/main/editors/zed/README.md) for syntax highlighting, snippets and Mailman tasks.
@@ -127,7 +129,7 @@ Columns count bytes starting at 1. The preview replaces bytes outside printable 
 - Signed 64-bit integers and modular arithmetic. Decimal literals up to 9223372036854775807. Division truncates toward zero. Division by zero terminates the program with status 2.
 - Generation 0 limits: 64 KiB of source, 256 simultaneous variables, and 256 combined levels of blocks and unary expressions. Errors report line and byte column, starting at 1.
 
-The compiler reads source from standard input and emits Assembly to standard output in one pass. `check` validates source without assembling the result. The current implementation uses recursive descent and direct code generation, without a separate AST. The import mechanism currently recognizes only the Math library.
+The compiler reads source from standard input and emits Assembly to standard output in one pass. `check` validates source without assembling the result. The current implementation uses recursive descent and direct code generation, without a separate AST. The native compiler recognizes Math; Mailman resolves external letter modules before compilation.
 
 Comments start with `#` and end at the newline. Single quotes denote a printable ASCII byte, as in `Put 'A'.` or `If key == 'w',`. Double quotes delimit text for `Say` or `Put`. The latter writes a literal without appending a newline.
 
@@ -212,7 +214,7 @@ From Math, import Min.
 From Math, import Max.
 ```
 
-`Sqrt(15)` returns 3, the integer part of the square root. Negative input terminates the process with status 4. `Min(a,b)` and `Max(a,b)` compare two signed integers. Only imported names are visible. External module loading is not implemented. Run `./mailman run examples/math.ltr` to test.
+`Sqrt(15)` returns 3, the integer part of the square root. Negative input terminates the process with status 4. `Min(a,b)` and `Max(a,b)` compare two signed integers. Only imported names are visible. External letters and pinned dependencies are supported by [Mailman’s module resolver](wiki/Modules.md). Run `./mailman run examples/math.ltr` to test.
 
 | Construct | Purpose |
 | --- | --- |
@@ -249,6 +251,6 @@ The launcher passes the output to GNU as and GNU ld. The resulting ELF executabl
 
 ## What is still open
 
-The `postman` package manager, external modules, other architectures, dynamic allocation, and an interface to C libraries have not been implemented. Licensing remains undecided.
+The complete `postman` package manager, separate module compilation, other architectures, dynamic allocation, and an interface to C libraries have not been implemented. Licensing remains undecided.
 
 English is the canonical documentation language; Portuguese and Spanish are maintained translations. Source keywords remain in English. Localized diagnostics and CLI help are planned, not yet implemented. See [documentation guidelines](docs/localization.md).

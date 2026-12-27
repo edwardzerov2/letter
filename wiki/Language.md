@@ -4,7 +4,7 @@
 
 ## Module layout
 
-A source file contains one letter. It begins with `Dear Main,`, followed in order by optional imports, function definitions, and statements in Main. The closing is `Sincerely, Identifier.`. The signature is an ASCII identifier, not a variable reference; it does not change the executable. A letter may contain no statements. Trailing tokens after the signature are invalid.
+A source file contains one letter. It begins with `Dear Main,`, followed in order by optional imports, function definitions, and statements in Main. The closing is `Sincerely, Identifier.`. The signature is an ASCII identifier, not a variable reference; it does not change the executable. A letter may contain no statements. Trailing tokens after the signature are invalid. Library letters use `Dear Module,` instead of `Dear Main,`; [module resolution](Modules.md) happens in Mailman.
 
 `Dear Kernel,` is a separate emitter target in generations 1–3, not a second Linux module type. See [Compiler and bootstrap](Compiler-and-Bootstrap.md).
 
@@ -20,7 +20,7 @@ A source file contains one letter. It begins with `Dear Main,`, followed in orde
 
 ## Identifiers and scope
 
-Names follow `[A-Za-z_][A-Za-z0-9_]*`. Reserved words cannot be used as bindings; a keyword prefix such as `SayHi` is valid. Variables and functions have separate name tables. Locals are visible from the end of their declaration until the containing block ends. A declaration's initializer is evaluated before its name becomes visible. A visible name cannot be redeclared or shadowed; after its scope ends a new binding can reuse it. Function bodies see parameters, their own locals and previously declared functions, not variables in Main. No globals, external modules, mutual recursion or nested function definitions are implemented.
+Names follow `[A-Za-z_][A-Za-z0-9_]*`. Reserved words cannot be used as bindings; a keyword prefix such as `SayHi` is valid. Variables and functions have separate name tables. Locals are visible from the end of their declaration until the containing block ends. A declaration's initializer is evaluated before its name becomes visible. A visible name cannot be redeclared or shadowed; after its scope ends a new binding can reuse it. Function bodies see parameters, their own locals and previously declared functions, not variables in Main. No globals, mutual recursion or nested function definitions are implemented. See [external letters](Modules.md) for module scopes.
 
 ## Control flow
 

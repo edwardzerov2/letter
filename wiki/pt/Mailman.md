@@ -26,6 +26,7 @@ O lançador aceita apenas as formas posicionais documentadas para check/emit/bui
 | `LATTER_STAGE=2` | Próximo self-hosted; make bootstrap. |
 | `LATTER_STAGE=3` | Geração de reprodutibilidade; make bootstrap. |
 | `TMPDIR` | Variável de ambiente padrão usada por mktemp para saída temporária. |
+| `LATTER_OFFLINE=1` | Desativa downloads de dependências. |
 
 ## Alvos do Make
 
@@ -44,7 +45,8 @@ O lançador aceita apenas as formas posicionais documentadas para check/emit/bui
 | `make package` | Gera tar.gz portátil nativo e checksum SHA-256. |
 | `make test-package` | Valida arquivo a partir de pasta temporária. |
 | `make test-limits` | Verifica os limites compartilhados de fonte, funções e parâmetros nas quatro gerações. |
-| `make test-all` | Executa verify, paridade, pacote, terminal e limites. |
+| `make test-modules` | Importações, dependências fixadas e cache. |
+| `make test-all` | Executa verify, paridade, pacote, terminal, limites e módulos. |
 | `make clean` | Remove o diretório build gerado. |
 
 ## Status de saída e diagnósticos

@@ -10,7 +10,8 @@ Only Linux x86-64 is implemented as a native language host/output. The initial p
 | Linux AArch64 / ARM64 | Planned | Separate Assembly emission and runtime; cross-compile and test first. |
 | Self-hosting on AArch64 | Planned | Build Mailman for ARM64 after target emission works. Native Assembly bootstrap considered later. |
 | Additional types | Candidates | UInt, Float, Bool, Char, Byte, Void, Ptr; later structures and enumerations. Width, conversion and safety rules remain open. |
-| External modules and postman | Not implemented | External imports and package management. |
+| External modules | Implemented through Mailman | Local and pinned dependencies; combined native compilation. |
+| Postman | Planned | Complete package management and registry. |
 | Dynamic allocation and C interop | Not implemented | Heap, pointer rules and a C calling convention still need design. |
 | Documentation and interface localization | Docs implemented; CLI planned | English canonical; Portuguese pt and Spanish es. Localize diagnostics/help independently of grammar. |
 | License | Open decision | License not yet selected. |

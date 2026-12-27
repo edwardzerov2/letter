@@ -11,6 +11,7 @@ Mailman · Latter para Linux x86-64
 
 LATTER_STAGE=0 usa o bootstrap em Assembly. Os valores 1, 2 e 3 selecionam
 os compiladores escritos em Latter, disponíveis após make bootstrap.
+Módulos externos requerem Python 3; LATTER_OFFLINE=1 desativa downloads.
 HELP
 }
 case "${1-}" in
@@ -53,14 +54,27 @@ if [ ! -x "$compiler" ]; then
     echo "Compilador ausente. Execute make bootstrap na raiz do projeto." >&2
     exit 1
 fi
-if "$compiler" < "$2" > "$tmp/program.s" 2> "$tmp/error"; then
+source=$2
+# Local/pinned modules are resolved by the optional Python driver. Single-file
+# compilation and the original bootstrap do not require Python.
+if [ -f "$source" ] && command -v python3 >/dev/null 2>&1 && [ -f "$root/tools/modules.py" ]; then
+    python3 "$root/tools/modules.py" "$1" "$source" "$tmp/combined.ltr" "$tmp/source-map.json" "$root"
+    if [ -f "$tmp/combined.ltr" ]; then source="$tmp/combined.ltr"; fi
+fi
+if "$compiler" < "$source" > "$tmp/program.s" 2> "$tmp/error"; then
     :
 else
     code=$?
     if [ "$stage" != 0 ] && [ -s "$tmp/program.s" ]; then
         tail -1 "$tmp/program.s" | grep '^mailman:' >> "$tmp/error" || :
     fi
-    if [ -s "$tmp/error" ]; then show_error "$2" >&2; fi
+    if [ -s "$tmp/error" ]; then
+        if [ -f "$tmp/source-map.json" ]; then
+            python3 "$root/tools/modules.py" diagnose "$tmp/combined.ltr" "$tmp/source-map.json" "$tmp/error"
+        else
+            show_error "$2" >&2
+        fi
+    fi
     exit "$code"
 fi
 case "$1" in

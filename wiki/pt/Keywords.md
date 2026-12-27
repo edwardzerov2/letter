@@ -10,7 +10,7 @@ Palavras reservadas diferenciam maiúsculas e minúsculas. A lista descreve a gr
 | --- | --- | --- |
 | `Dear` | `Dear Main,` | Abre o módulo. |
 | `Sincerely` | `Sincerely, Developer.` | Fecha o módulo com identificador. |
-| `From` | `From Math, import Sqrt.` | Seleciona o módulo interno Math. |
+| `From` | `From Math, import Sqrt.` | Seleciona um módulo (Math ou uma carta externa pelo Mailman). |
 | `import` | `From Math, import Sqrt.` | Importa uma função por nome exato. Minúsculas obrigatórias. |
 | `Define` | `Define F(x: Int): Int, ... End.` | Define função nomeada antes das instruções de Main. |
 | `Return` | `Return x.` | Retorna inteiro ou encerra Main. |
@@ -37,7 +37,7 @@ Palavras reservadas diferenciam maiúsculas e minúsculas. A lista descreve a gr
 | Palavra | Formas | Função |
 | --- | --- | --- |
 | `Main` | `Dear Main,` | Nome de módulo Linux esperado após Dear. |
-| `Math` | `From Math, import Sqrt.` | Único módulo de importação reconhecido atualmente. |
+| `Math` | `From Math, import Sqrt.` | Módulo matemático nativo. |
 | `Sqrt` | `Sqrt(n)` | Raiz quadrada inteira, após importação explícita de Math. |
 | `Min` | `Min(a,b)` | Menor inteiro com sinal, após importação explícita de Math. |
 | `Max` | `Max(a,b)` | Maior inteiro com sinal, após importação explícita de Math. |

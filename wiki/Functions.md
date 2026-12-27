@@ -8,7 +8,7 @@ Syntax: `Define Name(parameters): Int, ... End.`. Zero parameters: `Define Name(
 
 Every function returns an Int. A function can call itself or any previously defined/imported function. Forward calls, mutual recursion, overloads and nested definitions are unsupported. A function cannot see locals in Main. Arguments are evaluated left to right, and the number and types must match the signature. Parameters use their names inside the body; integer parameters are mutable copies, array references are mutable and point into caller storage. References cannot be returned or kept beyond the call. A caller can pass the same mutable array to more than one reference parameter.
 
-Maximum arguments: 256 (generation 0), 10 (generations 1–3). See [compiler limits](Compiler-and-Bootstrap.md). Recursion depth at runtime depends on available stack; infinite recursion is not detected.
+Maximum arguments: 256 (all generations). See [compiler limits](Compiler-and-Bootstrap.md). Recursion depth at runtime depends on available stack; infinite recursion is not detected.
 
 ## Built-in expressions
 
